@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://binsjbaguh025"]
+
+[ext_resource type="PackedScene" uid="uid://usrrxflr8l5d" path="res://Scenes/player.tscn" id="1_uof5o"]
+
+[sub_resource type="Gradient" id="Gradient_0iro7"]
+offsets = PackedFloat32Array(0.9578313, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uof5o"]
+gradient = SubResource("Gradient_0iro7")
+width = 32
+height = 32
+fill_from = Vector2(0.59130436, 0.39130434)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xle2"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uof5o"]
+size = Vector2(421.5, 20)
+
+[node name="Playground" type="Node2D" unique_id=643072140]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=499503450]
+texture = SubResource("GradientTexture2D_uof5o")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=825159568]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=685542436]
+shape = SubResource("RectangleShape2D_6xle2")
+
+[node name="Player" parent="." unique_id=1462014825 instance=ExtResource("1_uof5o")]
+position = Vector2(115, 33)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=419868526]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1837519192]
+position = Vector2(77, 189)
+shape = SubResource("RectangleShape2D_uof5o")
